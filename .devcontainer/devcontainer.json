@@ -1,0 +1,29 @@
+{
+  "name": "JDR Tabletop",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "pip install --no-cache-dir hatchling && cd backend && pip install --no-cache-dir -e . && cd ../frontend && npm install -g bun && bun install",
+  "forwardPorts": [5173, 8000],
+  "portsAttributes": {
+    "5173": { "label": "Frontend (Vite)" },
+    "8000": { "label": "Backend (FastAPI)" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "biomejs.biome",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+        "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" }
+      }
+    }
+  }
+}
